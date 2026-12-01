@@ -1,4 +1,2 @@
-# AI_LOG
-
-| Date | Who | Tool | What it produced | How it was verified | Kept or rejected |
-|---|---|---|---|---|---|
+| 2026-11-30 | B (Navigator) | Claude | แนวทางการเขียน Acceptance Test (`movie_filter.feature`) และโครงสร้าง Step Definitions (`MovieSteps.java`) | รัน `./mvnw -B test` เพื่อตรวจสอบสถานะ Red (`PendingException`) ว่า Cucumber จับคู่ Step ได้ครบถ้วน | Kept |
+| 2026-11-30 | A (Driver) | Gemini | แนวทางแก้ไขปัญหาการรัน Cucumber บน Maven (`AcceptanceTest.java`) และโค้ดเชื่อม Domain (`MovieCatalog.byRating`, `Rating.fromLabel`) ใน `MovieSteps.java` | รัน `./mvnw -B test` ได้ผลลัพธ์ `Tests run: 17, Failures: 0, Errors: 0` (`BUILD SUCCESS`) และเปิดตรวจรายงาน JaCoCo (`93%` Instructions / `87%` Branches) | Kept |
