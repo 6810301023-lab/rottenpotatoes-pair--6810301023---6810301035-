@@ -1,8 +1,12 @@
 package th.ac.cdti.rottenpotatoes.domain;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import java.time.LocalDate;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+
 class MovieCatalogTest {
     private final MovieCatalog catalog = new MovieCatalog(List.of(
             new Movie("Aladdin", Rating.G, "", LocalDate.of(1992, 11, 25)),
@@ -41,9 +45,31 @@ class MovieCatalogTest {
     }
 
     @Test
-    void findByRatingWithNullReturnsAllMovies() {
-        List<Movie> result = catalog.findByRating(null);
+    void findByRatingResultIsUnmodifiable() {
+        List<Movie> result = catalog.findByRating(Rating.R);
+        Movie intruder = new Movie("Alien", Rating.R, "", LocalDate.of(1979, 5, 25));
 
-        assertThat(result).hasSize(5);
+        assertThatThrownBy(() -> result.add(intruder))
+                .isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void findByRatingRejectsNull() {
+        assertThatThrownBy(() -> catalog.findByRating(null))
+                .isInstanceOf(NullPointerException.class)
+                .hasMessageContaining("rating");
+    }
+
+    @Test
+    void findByRatingKeepsCatalogueOrder() {
+        assertThat(catalog.findByRating(Rating.PG13))
+                .extracting(Movie::title)
+                .containsExactly("The Help", "Chocolat");
+    }
+
+    @Test
+    void findByRatingIsEmptyWhenNoMovieHasTheRating() {
+        assertThat(catalog.findByRating(Rating.NC17)).isEmpty();
+
     }
 }
