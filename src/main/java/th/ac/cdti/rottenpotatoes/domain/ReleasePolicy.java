@@ -25,11 +25,10 @@ public final class ReleasePolicy {
    * @param releaseDate the release date of the movie
    * @return true if and only if {@code releaseDate} is on or after 1 November 1968
    * @throws NullPointerException if {@code releaseDate} is null
-
    */
   public static boolean requiresRating(LocalDate releaseDate) {
     Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    return !releaseDate.isBefore(MPAA_START);
   }
 
   /**
@@ -43,6 +42,6 @@ public final class ReleasePolicy {
    */
   public static boolean isAllowed(LocalDate releaseDate, Rating rating) {
     Objects.requireNonNull(releaseDate, "releaseDate");
-    return false; // stub
+    return rating != null || !requiresRating(releaseDate);
   }
 }
