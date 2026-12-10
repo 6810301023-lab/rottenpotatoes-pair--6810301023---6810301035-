@@ -9,7 +9,7 @@ public final class StringCalculator {
             return 0;
         }
         int sum = 0;
-        for (String part : numbers.split(",")) {
+        for (String part : numbers.split("[,\n]")) {
             sum += Integer.parseInt(part);
         }
         return sum;
