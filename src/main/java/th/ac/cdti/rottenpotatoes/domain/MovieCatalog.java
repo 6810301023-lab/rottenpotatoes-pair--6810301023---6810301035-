@@ -122,7 +122,20 @@ public final class MovieCatalog {
    * @throws NullPointerException if {@code text} is {@code null}
    */
   public List<Movie> searchByTitle(String text) {
-    throw new UnsupportedOperationException("Issue #11: not implemented yet, see the Javadoc");
+    Objects.requireNonNull(text, "text");
+    return movies.stream()
+        .filter(movie -> containsIgnoringCase(movie.title(), text))
+        .toList();
+  }
+
+  /** Compares character by character as {@link String#equalsIgnoreCase(String)} does. */
+  private static boolean containsIgnoringCase(String title, String text) {
+    for (int start = 0; start + text.length() <= title.length(); start++) {
+      if (title.regionMatches(true, start, text, 0, text.length())) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /**

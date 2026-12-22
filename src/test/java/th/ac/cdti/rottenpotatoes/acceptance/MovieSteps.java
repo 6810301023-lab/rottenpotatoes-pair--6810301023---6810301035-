@@ -51,6 +51,7 @@ public class MovieSteps {
     shown = new MovieCatalog(movies).titlesSorted();
   }
 
+  /** Keeps only the titles of the movies whose title contains the text. */
   @When("I search movies for {string}")
   public void searchMoviesFor(String text) {
     shown = new MovieCatalog(movies).searchByTitle(text).stream()
