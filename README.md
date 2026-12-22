@@ -1,11 +1,93 @@
 # Rotten Potatoes (310-2205 วิศวกรรมซอฟต์แวร์ 2/2569)
 
-Template repository for Lab L1 (310-2205 Software Engineering, semester 2/2569).
-
 ![ci](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/actions/workflows/ci.yml/badge.svg)
 
-แก้ `<you>/<repo>` ในบรรทัดบนเป็นชื่อ GitHub และชื่อ repository ของคุณ
-(Replace `<you>/<repo>` above with your GitHub user and repository name.)
+เว็บรายชื่อหนังของชมรมหนังในหมู่บ้าน: ค้นหนังจากชื่อ อ่านและเขียนรีวิว และให้ผู้ดูแลเพิ่มหนังพร้อมรายละเอียดจาก The Movie Database (TMDb)
+ทีม: 6810301023-lab (A) และ Jirattapol (B) ตามที่ผู้สอนแจ้งให้ใช้ repository รายคู่นี้เป็นงานของทีม
+
+- board ของทีม: https://github.com/users/Jirattapol/projects/1
+- ตารางความเสี่ยง: อยู่ในหัวข้อตารางความเสี่ยงด้านล่าง
+
+## Vision
+
+- **สำหรับ** สมาชิกชมรมหนังในหมู่บ้าน
+- **ผู้ซึ่ง** หาหนังที่อยากดูไม่เจอ และอยากรู้ว่าสมาชิกคนอื่นคิดอย่างไรก่อนดู
+- **Rotten Potatoes คือ** เว็บรายชื่อหนังของชมรม
+- **ที่ช่วย** ให้สมาชิกค้นหนังจากชื่อบางส่วน อ่านและเขียนรีวิวด้วยดาวและข้อความ และให้ผู้ดูแลเพิ่มหนังโดยดึงรายละเอียดจาก TMDb
+- **ต่างจาก** รายชื่อเดิมที่ผู้ดูแลต้องพิมพ์ข้อมูลหนังเองทุกเรื่อง และไม่มีที่เก็บความเห็นของสมาชิก
+- **ข้อจำกัด:** สมาชิกไม่ต้อง login และระบบไม่เก็บอีเมลหรือข้อมูลส่วนตัว มีแค่ชื่อเล่นในรีวิว
+
+หลักฐานจากลูกค้า: [`docs/intent/product-interview.md`](docs/intent/product-interview.md) และ [`docs/intent/product.md`](docs/intent/product.md)
+customer proxy คือ Claude (AI) รับบทผู้ปกครองที่ดูแลชมรมหนัง ตามที่ผู้สอนอนุญาต การยืนยัน story ทีละข้อและลำดับอยู่ใน [`docs/ai/backlog-review.md`](docs/ai/backlog-review.md)
+
+## Backlog และลำดับ
+
+จัดลำดับสองรอบ (Wiegers & Beatty, 2013): รอบแรกแบ่งเป็น High, Medium, Low ตามความสำคัญและความเร่งด่วน ซึ่งคือ Iteration 1, 2, 3
+รอบสองเรียงในกลุ่มตามคุณค่าต่อลูกค้า customer proxy ยืนยันลำดับนี้วันที่ 2026-12-22
+
+| ลำดับ | Issue | story | points | priority | iteration |
+|---|---|---|---|---|---|
+| 1 | [#11](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/11) | Search movies by title | 2 | High | It-1 |
+| 2 | [#13](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/13) | Read a movie's reviews | 2 | High | It-1 |
+| 3 | [#12](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/12) | Write a review for a movie | 3 | High | It-1 |
+| 4 | [#14](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/14) | Add a movie by hand | 2 | Medium | It-2 |
+| 5 | [#15](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/15) | Fill in movie details from TMDb | 3 | Medium | It-2 |
+| 6 | [#16](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/16) | Remove a rude review | 1 | Low | It-3 |
+
+ทุกข้อไม่เกิน 3 points จึงไม่มีข้อที่ต้องแยก (Fox & Patterson, 2021, p. 213)
+story ที่ยังไม่ยืนยันอยู่ใน Icebox: [#17](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/17) Edit my own review และ [#18](https://github.com/6810301023-lab/rottenpotatoes-pair--6810301023---6810301035-/issues/18) See the average stars of a movie
+
+## Velocity
+
+velocity คือผลรวม points ของ story ที่ customer proxy ยอมรับ (Accepted) ในหนึ่ง iteration ไม่นับ story ที่ Delivered (Fox & Patterson, 2021, pp. 213-216)
+
+| iteration | story | points ที่วางแผน | velocity (points ที่ Accepted) |
+|---|---|---|---|
+| It-0 (Lab L3 ถึงกิจกรรม A1) | ยังไม่มี story ของทีมที่ทำเสร็จ | - | 0 |
+| It-1 | #11, #13, #12 (กลุ่ม High) | 7 | รอจบ iteration |
+
+It-0 ยังไม่มี velocity ให้เทียบ ทีมจึงประมาณ It-1 ไว้ 7 points ตามกลุ่ม High
+เมื่อจบ It-1 ทีมจะเติมค่าจริง แล้วใช้ค่านั้นวางแผน It-2
+
+## ตารางความเสี่ยง
+
+| # | ความเสี่ยง | โอกาส | ผลกระทบ | mitigation | เจ้าของ |
+|---|---|---|---|---|---|
+| 1 | คอมพิวเตอร์ของ A เสีย งานจึงตกอยู่ที่เครื่องของ B เครื่องเดียว | เกิดแล้ว | สูง | A review และ approve ผ่านเบราว์เซอร์ บันทึกใน PR ว่าใครพิมพ์งาน และหาเครื่องให้ A ก่อนเริ่มเขียนโค้ดของ It-1 | A |
+| 2 | customer proxy เป็น AI จึงอาจไม่ตรงกับความต้องการของชมรมจริง | กลาง | สูง | ให้ผู้สอนหรือสมาชิกชมรมจริงดู story กลุ่ม High ก่อนนับเป็น Accepted | B |
+| 3 | API key ของ TMDb รั่ว หรือ TMDb ใช้ไม่ได้ | กลาง | กลาง | เก็บ key ใน environment variable ห้าม commit ใช้ TMDb จำลองใน test และมี sad path ให้พิมพ์เอง (#15) | B |
+| 4 | Moviegoer จาก L2 เก็บอีเมล ขัดกับข้อจำกัดเรื่องข้อมูลส่วนตัว | สูง | กลาง | เอาช่อง email ออกก่อนทำ #12 | A |
+| 5 | ทีมมี 2 คนและมีสอบกลางภาคสัปดาห์ที่ 8 | สูง | กลาง | It-1 วางไว้แค่กลุ่ม High (7 points) | A และ B |
+
+ความเสี่ยงอันดับหนึ่งคือข้อ 1
+
+## สรุปงานของ Iteration 0
+
+- intent ของทีมและบทสัมภาษณ์ customer proxy commit ก่อนร่าง backlog
+- story 6 ข้อผ่าน SMART มี points และจัดลำดับแล้ว ส่วนอีก 2 ข้ออยู่ใน Icebox
+- Lo-Fi storyboard อยู่ใน [`docs/lofi/`](docs/lofi/)
+- feature ที่รันใน CI อยู่ใน [`src/test/resources/features/`](src/test/resources/features/)
+- CI เขียว: `./mvnw -B verify` ได้ 47 tests และ 0 Checkstyle violations
+- board มี 6 คอลัมน์ตั้งแต่ Icebox ถึง Accepted พร้อม label points และ iteration
+
+## การใช้ AI
+
+ผู้สอนอนุญาตให้ใช้ AI ได้ ทีมใช้ Claude (Anthropic) และบันทึกทุกครั้งไว้ใน [`docs/AI_LOG.md`](docs/AI_LOG.md)
+- ร่าง backlog และการตรวจ: [`docs/ai/backlog-prompt.txt`](docs/ai/backlog-prompt.txt), [`backlog-draft.md`](docs/ai/backlog-draft.md) และ [`backlog-review.md`](docs/ai/backlog-review.md)
+- รับบท customer proxy ตามที่ผู้สอนอนุญาต
+- ช่วยร่าง storyboard, จัดรูปแบบโค้ดให้ผ่าน Checkstyle และร่าง README หัวข้อนี้
+- ทีมอ่านทุกบรรทัด ตรวจกับ intent และ SMART และรัน `./mvnw -B verify` เอง
+
+## อ้างอิง
+
+- Fox, A., & Patterson, D. (2021). *Engineering software as a service: An agile approach using cloud computing* (2nd ed.). Pogo Press. ใช้กับเกณฑ์ SMART, points, การแยก story และ velocity (pp. 209-216)
+- Wiegers, K., & Beatty, J. (2013). *Software requirements* (3rd ed.). Microsoft Press. ใช้กับการจัดลำดับตามความสำคัญและความเร่งด่วน (pp. 316-320)
+
+---
+
+## ส่วนของ template รายวิชา
+
+Template repository for Lab L1 (310-2205 Software Engineering, semester 2/2569).
 
 ## เริ่มที่นี่ (Start here)
 
