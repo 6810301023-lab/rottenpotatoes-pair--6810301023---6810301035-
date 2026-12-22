@@ -104,6 +104,28 @@ public final class MovieCatalog {
   }
 
   /**
+   * Returns the movies whose title contains {@code text}, ignoring case (Issue #11).
+   *
+   * <p>Contract (committed before any implementation):
+   *
+   * <ul>
+   *   <li>The result contains every movie whose title contains {@code text} when both are
+   *       compared ignoring case, and no other movie.
+   *   <li>The result keeps the catalogue order and is unmodifiable.
+   *   <li>When no title contains {@code text}, the result is an empty list, never {@code null}.
+   *   <li>A {@code null} text throws {@link NullPointerException} whose message names the
+   *       parameter {@code text}.
+   * </ul>
+   *
+   * @param text part of a title
+   * @return an unmodifiable list of the matching movies in catalogue order, empty when none
+   * @throws NullPointerException if {@code text} is {@code null}
+   */
+  public List<Movie> searchByTitle(String text) {
+    throw new UnsupportedOperationException("Issue #11: not implemented yet, see the Javadoc");
+  }
+
+  /**
    * Finds the movie whose title equals {@code title}, ignoring case.
    *
    * @param title the title to look for
